@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css?v=20261126c">
+<link rel="stylesheet" href="estilo.css?v=20261126d">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -734,30 +734,30 @@
 
   <section aria-labelledby="te-suena">
     <h2 id="te-suena" class="titular">¿Te <span class="acento">suena</span>?</h2>
-    <div class="dolores" id="dolores">
-      <article class="dolor">
+    <div class="suena" id="dolores">
+      <article class="suena-tarjeta">
         <img class="ilustracion" src="img/ilus/dolor_editado.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
-        <div class="dolor-texto">
+        <div class="suena-texto">
           <h3>Te enseñan un comprobante y no sabes si es de verdad</h3>
           <p>Una captura se edita en un minuto. <strong>El aviso del banco no.</strong></p>
         </div>
-        <a class="dolor-ir" href="/guias/comprobante-falso" aria-label="Guía: cómo saber si un comprobante es falso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="suena-ir" href="/guias/comprobante-falso" aria-label="Guía: cómo saber si un comprobante es falso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="dolor">
+      <article class="suena-tarjeta">
         <img class="ilustracion" src="img/ilus/dolor_sumar.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
-        <div class="dolor-texto">
+        <div class="suena-texto">
           <h3>Al cierre, a sumar capturas y papelitos</h3>
           <p>Una por una y con calculadora. <strong>Aquí el total se suma solo, y cada gasto queda con su firma.</strong></p>
         </div>
-        <a class="dolor-ir" href="/guias/cuadre-de-caja" aria-label="Guía: cómo hacer un cuadre de caja"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="suena-ir" href="/guias/cuadre-de-caja" aria-label="Guía: cómo hacer un cuadre de caja"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="dolor">
+      <article class="suena-tarjeta">
         <img class="ilustracion" src="img/ilus/dolor_dos_veces.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
-        <div class="dolor-texto">
+        <div class="suena-texto">
           <h3>El mismo comprobante, dos veces</h3>
           <p>Dos ventas anotadas y una sola plata. <strong>La app lo marca y no lo suma.</strong></p>
         </div>
-        <a class="dolor-ir" href="/guias/comprobante-falso#con-cuadri" aria-label="Cómo te avisa Cuadri de un comprobante repetido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="suena-ir" href="/guias/comprobante-falso#con-cuadri" aria-label="Cómo te avisa Cuadri de un comprobante repetido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
     <div class="puntos" id="dolores-puntos" hidden>
@@ -1066,7 +1066,7 @@
   const fila = document.getElementById('dolores');
   const puntos = document.getElementById('dolores-puntos');
   if (!fila || !puntos) return;
-  const tarjetas = [...fila.querySelectorAll('.dolor')];
+  const tarjetas = [...fila.querySelectorAll('.suena-tarjeta')];
   const botones = [...puntos.querySelectorAll('button')];
   const movil = matchMedia('(max-width: 1023px)');
   const raton = matchMedia('(hover: hover)');

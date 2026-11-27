@@ -993,6 +993,20 @@ header .acento { color: #A8EBCF; }
   font-size: 13.5px;
 }
 .llamada .dato a { color: #fff; }
+.con-eslogan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+.eslogan {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.25;
+  color: #A8EBCF;
+}
 
 .llamada-cuadri {
   display: grid;
@@ -1216,6 +1230,7 @@ header .acento { color: #A8EBCF; }
   .inicio .llamada { margin-top: 104px; padding: 56px 64px; gap: 48px; border-radius: 28px; }
   .inicio .llamada h2 { font-size: 38px; }
   .inicio .llamada-texto > p { font-size: 18px; }
+  .inicio .eslogan { font-size: 22px; }
   .inicio .llamada-cuadri::before { width: 320px; height: 320px; }
   .inicio .llamada-cuadri img { height: 330px; }
 }

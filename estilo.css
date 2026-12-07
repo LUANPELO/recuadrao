@@ -831,14 +831,18 @@ header .acento { color: #A8EBCF; }
   background: #070D0B;
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .1);
 }
+/* El papel recorta lo que aún no sale de la ranura; la sombra va en el rollo,
+   que es lo que se mueve: así el navegador solo desplaza una capa ya pintada.
+   Con la sombra en el papel había que volver a pintarla en cada cuadro del
+   scroll, y en el celular se sentía con retraso. */
 .papel {
   position: relative;
   z-index: 2;
   overflow: hidden;
   margin: -16px -22px 0;
   padding: 0 22px 34px;
-  filter: drop-shadow(0 14px 16px rgba(1, 60, 45, .14)) drop-shadow(0 2px 2px rgba(1, 60, 45, .1));
 }
+.rollo { filter: drop-shadow(0 14px 16px rgba(1, 60, 45, .14)) drop-shadow(0 2px 2px rgba(1, 60, 45, .1)); }
 .tirilla {
   --diente: 9px;
   --mono: ui-monospace, 'Cascadia Mono', 'Roboto Mono', 'SF Mono', Menlo, Consolas, monospace;
@@ -853,7 +857,25 @@ header .acento { color: #A8EBCF; }
   .impresora-cuerpo .luz { right: 18px; }
   .ranura { left: -3px; right: -3px; }
 }
-.impresora.al-scroll .tirilla { transform: translateY(calc((var(--salida, 1) - 1) * 100%)); }
+/* Al bajar, la tirilla sale de la ranura. Donde el navegador lo permite, el
+   movimiento va atado al scroll en CSS y corre aparte de la página, sin
+   esperar a JavaScript; el script solo calcula dónde empieza (--ini) y dónde
+   termina (--fin), medidos en recorrido de scroll desde que el papel asoma por
+   abajo. Donde no, el script mueve el rollo en cada cuadro. */
+.impresora.al-scroll .rollo { will-change: transform; transform: translateY(-100%); }
+@supports (animation-timeline: view()) {
+  .impresora.al-scroll .papel { view-timeline: --papel block; }
+  .impresora.al-scroll .rollo {
+    transform: none;
+    animation: tirilla-sale linear both;
+    animation-timeline: --papel;
+    animation-range: cover var(--ini, 10vh) cover var(--fin, 60vh);
+  }
+}
+@keyframes tirilla-sale {
+  from { transform: translateY(-100%); }
+  to { transform: none; }
+}
 .tirilla-cabeza {
   display: grid;
   justify-items: center;
@@ -909,6 +931,8 @@ header .acento { color: #A8EBCF; }
   color: #33383E;
 }
 .tirilla-bancos li { position: relative; padding-left: 18px; }
+.tirilla-bancos .mas { color: var(--texto-suave); font-style: italic; }
+.tirilla-bancos .mas::before { content: none; }
 .tirilla-bancos li::before {
   content: "";
   position: absolute;

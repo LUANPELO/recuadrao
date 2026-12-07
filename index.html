@@ -14,8 +14,8 @@
 <meta property="og:title" content="Cuadri: verifica comprobantes de pago y cuadra la caja">
 <meta property="og:description" content="Toma la foto del comprobante de Nequi, Daviplata o Bancolombia y el aviso del banco te confirma si el pago entró. Al cierre, la caja cuadra. Gratis, para Android.">
 <meta property="og:url" content="https://cuadri.co/">
-<meta property="og:image" content="https://cuadri.co/img/compartir-tendera.jpg">
-<meta property="og:image:secure_url" content="https://cuadri.co/img/compartir-tendera.jpg">
+<meta property="og:image" content="https://cuadri.co/img/compartir-tendera-b.jpg">
+<meta property="og:image:secure_url" content="https://cuadri.co/img/compartir-tendera-b.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css?v=20261207b">
+<link rel="stylesheet" href="estilo.css?v=20261207c">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -939,14 +939,16 @@
       <div class="impresora-cuerpo" aria-hidden="true"><img src="icono.png" alt="" width="26" height="26"><span class="luz"></span></div>
       <div class="ranura" aria-hidden="true"></div>
       <div class="papel">
+        <div class="rollo">
         <div class="tirilla">
           <p class="tirilla-cabeza">Cuadri<small>cuadri.co · Colombia</small></p>
           <div class="tirilla-item">
-            <h3><span>Bancos que lee</span><i aria-hidden="true"></i><b>11</b></h3>
+            <h3><span>Bancos que lee</span></h3>
             <ul class="tirilla-bancos">
               <li>Nequi</li><li>Daviplata</li><li>Bancolombia</li><li>Nu</li>
               <li>Davivienda</li><li>Banco de Bogotá</li><li>BBVA</li><li>Itaú</li>
               <li>Scotiabank Colpatria</li><li>AV Villas</li><li>Banco Agrario</li>
+              <li class="mas">y más</li>
             </ul>
           </div>
           <div class="tirilla-item">
@@ -960,6 +962,7 @@
             <a href="mailto:contacto@cuadri.co?subject=Duda%20con%20Cuadri">contacto@cuadri.co</a>.</p>
           </div>
           <p class="tirilla-total"><span>Total</span><b>Todo cuadra<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></b></p>
+        </div>
         </div>
       </div>
     </div>
@@ -1187,26 +1190,52 @@
 })();
 </script>
 <script>
-// La tirilla de «Hecho para» sale de la impresora al ritmo del scroll. El corte
-// de la punta se queda a la vista, al 90 % de la altura de la pantalla: sale
-// de la ranura cuando la ranura llega ahí, y el papel crece lo mismo que se
-// baja hasta salir completo. Si se sube, se recoge. Sin JavaScript, o con
+// La tirilla de «Hecho para» sale de la impresora al ritmo del scroll. Empieza
+// cuando la ranura llega al 90 % de la altura de la pantalla y termina cuando
+// se ve completa: con el borde de abajo a la vista si impresora y papel caben
+// en la pantalla; si no caben (en el celular), cuando la impresora llega
+// arriba, justo debajo de la barra, para que nunca se pierda de vista antes de
+// que el papel termine de salir. Si se sube, se recoge. Sin JavaScript, o con
 // «reducir movimiento», queda impresa desde el inicio.
 (() => {
   const impresora = document.querySelector('.impresora');
   if (!impresora || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const papel = impresora.querySelector('.papel');
-  const tirilla = impresora.querySelector('.tirilla');
-  const medir = () => {
-    const ranura = papel.getBoundingClientRect().top;
-    const punta = innerHeight * .9;
-    const salida = Math.min(1, Math.max(0, (punta - ranura) / tirilla.offsetHeight));
-    impresora.style.setProperty('--salida', salida.toFixed(4));
+  const rollo = impresora.querySelector('.rollo');
+  const barra = document.querySelector('.barra');
+  const enCss = window.CSS && CSS.supports('animation-timeline: view()');
+  // Posiciones del borde de arriba del papel (la ranura) en la pantalla.
+  let desde = 0, hasta = 0;
+  const calcular = () => {
+    const alto = innerHeight;
+    const tope = (barra ? barra.offsetHeight : 0) + 16;
+    const cuerpo = papel.offsetTop;              // de la tapa de la impresora a la ranura
+    const largo = rollo.offsetHeight;
+    desde = alto * .9;
+    hasta = Math.max(tope + cuerpo, alto - 16 - largo);
+    hasta = Math.min(hasta, desde - 80);
+    if (enCss) {
+      // Recorrido de scroll desde que el papel asoma por el borde de abajo.
+      papel.style.setProperty('--ini', (alto - desde) + 'px');
+      papel.style.setProperty('--fin', (alto - hasta) + 'px');
+    }
   };
-  medir();
+  let pedido = false;
+  const mover = () => {
+    pedido = false;
+    const ranura = papel.getBoundingClientRect().top;
+    const salida = Math.min(1, Math.max(0, (desde - ranura) / (desde - hasta)));
+    rollo.style.transform = `translateY(${((salida - 1) * 100).toFixed(3)}%)`;
+  };
+  const alScroll = () => { if (!pedido) { pedido = true; requestAnimationFrame(mover); } };
+  calcular();
   impresora.classList.add('al-scroll');
-  addEventListener('scroll', medir, { passive: true });
-  addEventListener('resize', medir);
+  new ResizeObserver(() => { calcular(); if (!enCss) alScroll(); }).observe(rollo);
+  addEventListener('resize', () => { calcular(); if (!enCss) alScroll(); });
+  if (!enCss) {
+    mover();
+    addEventListener('scroll', alScroll, { passive: true });
+  }
 })();
 </script>
 <script>

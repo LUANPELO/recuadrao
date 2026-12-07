@@ -1285,7 +1285,16 @@ header .acento { color: #A8EBCF; }
   line-height: 1.2;
 }
 .llamada .acento { color: #A8EBCF; }
+/* El eslogan como título del cierre: en dos líneas, cortado en la coma como el
+   título de la portada, con la promesa en el verde claro. */
+.llamada h2.eslogan-titulo {
+  margin-bottom: 14px;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -.5px;
+}
 .llamada-texto > p { margin: 0 0 22px; color: rgba(255, 255, 255, .9); text-wrap: balance; }
+.llamada-texto > p strong { color: #fff; font-weight: 700; }
 .llamada .dato {
   margin: 16px 0 0;
   color: rgba(255, 255, 255, .72);
@@ -1607,6 +1616,7 @@ header .acento { color: #A8EBCF; }
 
   .inicio .llamada { margin-top: 104px; padding: 56px 64px; gap: 48px; border-radius: 28px; min-height: 480px; }
   .inicio .llamada h2 { font-size: 38px; }
+  .inicio .llamada h2.eslogan-titulo { font-size: 46px; letter-spacing: -.9px; }
   .inicio .llamada-texto > p { font-size: 18px; }
   .inicio .eslogan { font-size: 22px; }
 }

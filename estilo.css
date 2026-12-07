@@ -784,6 +784,9 @@ header .acento { color: #A8EBCF; }
    de una ranura, como el papel de Cuadri y como la que imprime la app. Es la
    única sección hecha con un objeto del mundo de la app. */
 .hecho .entrada { color: var(--texto-suave); }
+/* La parte en verde del título no se parte: en el celular baja entera a la
+   segunda línea. */
+.hecho .titular .acento { white-space: nowrap; }
 .hecho-texto .dato { margin-top: 10px; }
 .impresora {
   position: relative;

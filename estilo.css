@@ -1307,13 +1307,15 @@ header .acento { color: #A8EBCF; }
   align-items: center;
   gap: 14px 20px;
 }
+/* El eslogan junto al botón va como firma: más pequeño y en blanco suave, para
+   que el botón sea lo que más se vea y el verde claro quede solo en el título. */
 .eslogan {
   margin: 0;
   font-family: 'Poppins', 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 19px;
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1.25;
-  color: #A8EBCF;
+  color: rgba(255, 255, 255, .78);
 }
 
 /* La foto del remate: en computador ocupa la derecha del bloque y se funde con
@@ -1618,7 +1620,7 @@ header .acento { color: #A8EBCF; }
   .inicio .llamada h2 { font-size: 38px; }
   .inicio .llamada h2.eslogan-titulo { font-size: 46px; letter-spacing: -.9px; }
   .inicio .llamada-texto > p { font-size: 18px; }
-  .inicio .eslogan { font-size: 22px; }
+  .inicio .eslogan { font-size: 17px; }
 }
 
 @keyframes avance-paso { to { width: 100%; } }
